@@ -101,18 +101,18 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  // 1. MPU6050 Donanım Başlatma
+  // 1. MPU6050 Hardware
     if (MPU6050_Init(&hi2c1) != 0) {
-        char *err = "HATA: MPU6050 algilanamadi!\r\n";
+        char *err = "Error: no MPU6050 !\r\n";
         HAL_UART_Transmit(&huart2, (uint8_t*)err, strlen(err), 100);
         Error_Handler();
     }
 
-    // 2. Filtre ve Uygulama Parametrelerini Başlat
-    // Alpha: 0.98 (Güven katsayısı), dt: 0.01 (10ms örnekleme hızı)
+    // 2. Filter
+    // Alpha: 0.98 , dt: 0.01
     IMU_App_Init(&IMU_Filter, 0.98f, 0.01f);
 
-    char *ready_msg = "\r\n--- İTÜ EHB IMU Projesi Hazir ---\r\n";
+    char *ready_msg = "\r\n--- IMU -BT Project Ready---\r\n";
     HAL_UART_Transmit(&huart2, (uint8_t*)ready_msg, strlen(ready_msg), 100);
 
     last_tick = HAL_GetTick();
@@ -128,23 +128,23 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-	  // Non-blocking Timing: Her 10ms'de bir örnekleme yap
+	  // Non-blocking Timing
 	      if (HAL_GetTick() - last_tick >= 10)
 	      {
 	          last_tick = HAL_GetTick();
 
-	          // 1. Veriyi Oku (Hardware Abstraction Layer üzerinden)
+
 	          MPU6050_Read_All(&hi2c1, &MPU6050_RawData);
 
-	          // 2. Veriyi İşle (Complementary Filter & FPU Kullanımı)
+
 	          IMU_Process(&MPU6050_RawData, &IMU_Filter);
 
-	          // 3. İşlenmiş Veriyi Gönder (Bluetooth/UART)
+
 	          IMU_Send_Bluetooth(&huart2, &IMU_Filter);
 
-	          // 4. Eşik Kontrolü (Hata veya Limit Bildirimi)
+	          // check
 	          if(fabsf(IMU_Filter.Pitch) > 45.0f || fabsf(IMU_Filter.Roll) > 45.0f) {
-	              HAL_GPIO_WritePin(GPIOD, LD3_Pin, GPIO_PIN_SET); // Turuncu LED
+	              HAL_GPIO_WritePin(GPIOD, LD3_Pin, GPIO_PIN_SET); // Orange LED
 	          } else {
 	              HAL_GPIO_WritePin(GPIOD, LD3_Pin, GPIO_PIN_RESET);
 	          }

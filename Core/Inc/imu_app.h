@@ -8,8 +8,8 @@
 typedef struct {
     float Pitch;
     float Roll;
-    float Alpha; // Filtre katsayısı (Örn: 0.98)
-    float dt;    // Örnekleme zamanı (Örn: 0.01)
+    float Alpha; // filter coef.  (0.98)
+    float dt;    // sampling time (0.01)
 } IMU_Filter_t;
 
 void IMU_App_Init(IMU_Filter_t *filter, float alpha, float dt);
