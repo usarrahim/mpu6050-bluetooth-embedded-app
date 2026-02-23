@@ -1,4 +1,3 @@
-Here is a clean, professional English version of the README for your repository. It explains the project clearly without unnecessary slang, focusing on the engineering and architectural value you've created.
 MPU6050 & Bluetooth Embedded Application
 
 This project implements a modular firmware for the STM32F407G microcontroller. It reads motion data (accelerometer and gyroscope) from an MPU6050 sensor over I2C and transmits the processed orientation data wirelessly to a mobile device via a Bluetooth (HC-05/06) module over UART.
