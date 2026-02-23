@@ -1,38 +1,33 @@
-MPU6050 & Bluetooth Embedded Application
+MPU6050 & Bluetooth Orientation Tracker
 
-This project implements a modular firmware for the STM32F407G microcontroller. It reads motion data (accelerometer and gyroscope) from an MPU6050 sensor over I2C and transmits the processed orientation data wirelessly to a mobile device via a Bluetooth (HC-05/06) module over UART.
-🏗 Architecture
+This project implements a real-time orientation tracking system using an MPU6050 IMU and an STM32F407 microcontroller. The system calculates precise Pitch and Roll angles and transmits them wirelessly to a mobile application via Bluetooth.
+Project Overview
 
-The project is built using a Modular Layered Architecture, which ensures the code is maintainable and reusable:
+The core objective is to process noisy raw data from the accelerometer and gyroscope to estimate the device's tilt accurately. By utilizing a Complementary Filter, the system eliminates gyro drift and accelerometer noise, providing a stable data stream for real-time visualization on a mobile interface.
+Technical Specifications
 
-    Driver Layer (mpu6050.h/.c): Handles low-level register communication and hardware-specific initialization for the sensor.
+    Hardware: STM32F407G Discovery Board, MPU6050 (IMU), HC-05/06 Bluetooth Module.
 
-    Application Layer (imu_app.h/.c): Contains the high-level logic, including a Complementary Filter to estimate Pitch and Roll angles from raw sensor data.
+    Communication: UART over Bluetooth at 115200 Baud.
 
-    Main Layer (main.c): Serves as the entry point, coordinating peripheral initialization and the infinite execution loop.
+    Data Format: JSON-encoded strings ({"p": float, "r": float}\n) for seamless integration with high-level frameworks.
 
-📌 Pin Configuration
-Peripheral	STM32 Pin	Function
-MPU6050 SCL	PB6	I2C1 Serial Clock
-MPU6050 SDA	PB9	I2C1 Serial Data
-Bluetooth TX	PA3	USART2 RX (STM32 side)
-Bluetooth RX	PA2	USART2 TX (STM32 side)
-🚀 Key Features
+    Sampling Rate: 100Hz (10ms sampling interval) for smooth, lag-free animations.
 
-    Real-time Orientation Estimation: Uses fused accelerometer and gyroscope data for stable tilt measurements.
+    Filtering: High-efficiency Complementary Filter for sensor fusion.
 
-    Wireless Monitoring: Real-time telemetry sent over Bluetooth at a 9600 baud rate.
+Software Architecture
 
-    Threshold Monitoring: On-board LED triggers (PD13) when the board orientation exceeds 45 degrees.
+The firmware follows a modular layered approach to ensure clean code and reusability:
 
-💻 How to Run
+    Driver Layer: Direct I2C communication with sensor registers for configuration and data acquisition.
 
-    Clone the repository and open the project in STM32CubeIDE.
+    Application Layer: Mathematical processing, sensor fusion, and JSON serialization logic.
 
-    Connect the hardware according to the pin configuration table.
+    Main Loop: Manages precise timing and coordinates system-level peripheral tasks.
 
-    Build and flash the firmware onto the STM32F407G Discovery board.
+Tech Stack
 
-    Connect to the Bluetooth module using any Serial Terminal mobile app to view the orientation data.
+    Embedded: C, STM32 HAL Drivers.
 
-Developed as part of a professional embedded systems portfolio at Istanbul Technical University.
+    Mobile: React Native (Used for Bluetooth data handling and UI visualization).
