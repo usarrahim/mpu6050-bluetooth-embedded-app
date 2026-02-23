@@ -19,7 +19,6 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "mpu6050.h"
@@ -49,10 +48,11 @@ I2C_HandleTypeDef hi2c1;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
-
 MPU6050_t MPU6050_RawData;
 IMU_Filter_t IMU_Filter;
 uint32_t last_tick = 0;
+
+/* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
@@ -103,7 +103,7 @@ int main(void)
 
   // 1. MPU6050 Hardware
     if (MPU6050_Init(&hi2c1) != 0) {
-        char *err = "Error: no MPU6050 !\r\n";
+        char *err = "{\"status\":\"error\",\"msg\":\"MPU6050 not found\"}\n";
         HAL_UART_Transmit(&huart2, (uint8_t*)err, strlen(err), 100);
         Error_Handler();
     }
@@ -254,7 +254,7 @@ static void MX_USART2_UART_Init(void)
 
   /* USER CODE END USART2_Init 1 */
   huart2.Instance = USART2;
-  huart2.Init.BaudRate = 9600;
+  huart2.Init.BaudRate = 115200;
   huart2.Init.WordLength = UART_WORDLENGTH_8B;
   huart2.Init.StopBits = UART_STOPBITS_1;
   huart2.Init.Parity = UART_PARITY_NONE;
